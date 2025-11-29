@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMWTFY – Let Me Wikipedia That For You</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+    <header class="wiki-header">
+        <div class="wiki-logo">
+            <svg width="36" height="36" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="48" fill="#f6f6f6" stroke="#a2a9b1" stroke-width="2"/>
+                <text x="50" y="65" font-size="40" text-anchor="middle" font-family="serif">W</text>
+            </svg>
+            <div class="wiki-logo-text">
+                <div class="wiki-logo-title">LMWTFY</div>
+                <div class="wiki-logo-subtitle">Let Me Wikipedia That For You</div>
+            </div>
+        </div>
+        <div class="wiki-header-right">
+            <span>dewiki Nov 2025</span>
+            <span>·</span>
+            <span>qwen3:8b</span>
+        </div>
+    </header>
+
+    <div class="wiki-container">
+        <nav class="wiki-sidebar">
+            <h3>Navigation</h3>
+            <ul>
+                <li><a href="#" onclick="clearChat(); return false;">Neuer Chat</a></li>
+                <li><a href="#" onclick="clearDebug(); return false;">Debug leeren</a></li>
+            </ul>
+            <h3>Info</h3>
+            <ul>
+                <li>KI + Wikipedia</li>
+                <li>Faktenbasiert</li>
+            </ul>
+            <h3>Links</h3>
+            <ul>
+                <li><a href="https://de.wikipedia.org" target="_blank">Wikipedia</a></li>
+            </ul>
+        </nav>
+
+        <main class="wiki-content">
+            <div class="wiki-tabs">
+                <div class="wiki-tab active">Chat</div>
+            </div>
+
+            <div class="wiki-article-header">
+                <h1 class="wiki-article-title">Chat mit Wikipedia-KI</h1>
+                <div class="wiki-article-subtitle">Fragen → Wikipedia-Recherche → Antwort</div>
+            </div>
+
+            <div class="wiki-chat-area">
+                <div class="wiki-messages" id="chat-messages">
+                    <div class="wiki-message assistant">
+                        <div class="wiki-message-header">Wikipedia-KI</div>
+                        <div class="wiki-message-content">
+                            Willkommen! Ich beantworte Fragen basierend auf der deutschen Wikipedia. 
+                            Frage mich zu Personen, Orten, Ereignissen oder anderen Themen.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wiki-input-area">
+                    <div class="wiki-input-container">
+                        <input type="text" id="user-input" class="wiki-input" 
+                               placeholder="Stelle eine Frage..." 
+                               onkeypress="handleKeyPress(event)" autocomplete="off">
+                        <button onclick="sendMessage()" id="send-btn" class="wiki-button">Senden</button>
+                        <button onclick="clearChat()" class="wiki-button secondary">Leeren</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="wiki-debug-panel">
+            <div class="wiki-debug-header">
+                <span class="wiki-debug-title">🔍 Debug</span>
+                <button onclick="clearDebug()" class="wiki-button secondary" style="padding:0.2em 0.4em;font-size:0.75em;">×</button>
+            </div>
+            <div class="wiki-debug-log" id="debug-log"></div>
+        </aside>
+    </div>
+
+    <footer class="wiki-footer">
+        LMWTFY · Deutsche Wikipedia (Nov 2025) · Ollama qwen3:8b · CC BY-SA
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
