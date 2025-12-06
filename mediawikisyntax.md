@@ -10,9 +10,11 @@ Goal: Convert MediaWiki markup to readable plain text, stripping formatting and 
   - Example: `'''Bold'''` -> `Bold`
 
 ### 2. Headings
-- **Syntax**: `== Heading ==`, `=== Subheading ===`
-  - **Action**: Remove `=` signs and surrounding whitespace. Keep text on its own line.
-  - Example: `== History ==` -> `History`
+- **Syntax**: `= H1 =`, `== H2 ==`, … up to `====== H6 ======`. Level is the **minimum** of leading and trailing `=` runs.
+- **Action**: Strip leading/trailing `=` plus surrounding whitespace, keep the heading text on its own line.
+- **Mismatches**: Lines like `=== Title ==` are treated as level 2 (min(3,2)=2). When running `wikiscanner -toc -check`, such mismatches are flagged on stderr.
+- **Typical usage**: Wikipedia articles usually start at level 2; `-toc -check` also warns when a level ≥3 occurs before any level 2 heading.
+- Example: `== History ==` -> `History`
 
 ### 3. Internal Links
 - **Syntax**: `[[Target|Label]]`, `[[Target]]`
